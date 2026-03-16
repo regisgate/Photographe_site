@@ -1,0 +1,123 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}Prestation — MASKEMDE Régis{% endblock %}
+
+{% block content %}
+<section class="section">
+  <p class="portfolio-eyebrow">Prestation</p>
+  <h1 class="section-title">Une expérience photographique sur mesure.</h1>
+  <p class="section-subtitle">
+    Chaque séance est pensée pour offrir une expérience fluide, rassurante et
+    raffinée, du premier échange jusqu’à la livraison finale.
+  </p>
+</section>
+
+<section class="section">
+  <div class="cards-grid">
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Portrait individuel</h3>
+        <p>
+          Une séance élégante pour valoriser votre image avec naturel, force et raffinement.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Grossesse & nouveau-né</h3>
+        <p>
+          Des images sensibles et intemporelles pour raconter la douceur de ces moments uniques.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Couple, famille & mariage</h3>
+        <p>
+          Des souvenirs authentiques, lumineux et chargés d’émotion pour les instants qui comptent.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="cards-grid">
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Avant la séance</h3>
+        <p>
+          Échange personnalisé, conseils sur la tenue, l’ambiance, le lieu et
+          la préparation pour construire une séance cohérente.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Pendant la séance</h3>
+        <p>
+          Accompagnement, direction douce, attention à la lumière, à la posture
+          et aux détails pour un rendu naturel et élégant.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Après la séance</h3>
+        <p>
+          Tri, sélection, retouche premium et livraison soignée des images en
+          haute définition via galerie privée.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="story-grid">
+    <div class="story-text">
+      <h2 class="section-title">Ce que comprend votre prestation</h2>
+      <p>Un accompagnement humain, artistique et professionnel.</p>
+
+      <div class="story-points">
+        <div class="story-point">
+          <strong>Conseils personnalisés</strong>
+          Préparation et orientation avant la séance.
+        </div>
+        <div class="story-point">
+          <strong>Direction artistique</strong>
+          Mise en valeur naturelle et cohérente.
+        </div>
+        <div class="story-point">
+          <strong>Retouche haut de gamme</strong>
+          Couleurs, lumière, peau et finitions soignées.
+        </div>
+        <div class="story-point">
+          <strong>Livraison élégante</strong>
+          Galerie privée et fichiers HD.
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <img src="{% static 'siteweb/images/prestation.jpg' %}" alt="Prestation photo">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta-premium">
+    <div>
+      <h2>Prêt à réserver votre séance ?</h2>
+      <p>
+        Parlons de votre projet, de vos envies et du rendu que vous souhaitez.
+      </p>
+    </div>
+    <a class="btn" href="{% url 'contact' %}">Demander un devis</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "siteweb/base.html" %}
+{% block title %}Page introuvable — MASKEMDE Régis{% endblock %}
+
+{% block content %}
+<section class="section">
+  <p class="portfolio-eyebrow">Erreur 404</p>
+  <h1 class="section-title">Cette page n’existe pas.</h1>
+  <p class="section-subtitle">
+    La page que vous recherchez est introuvable. Revenez à l’accueil ou explorez le portfolio.
+  </p>
+  <div style="margin-top:24px;">
+    <a class="btn" href="{% url 'home' %}">Retour à l’accueil</a>
+  </div>
+</section>
+{% endblock %}

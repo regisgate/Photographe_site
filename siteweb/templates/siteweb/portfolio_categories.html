@@ -1,0 +1,38 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}Portfolio — MASKEMDE Régis{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'siteweb/css/portfolio.css' %}">
+
+<section class="portfolio-hero">
+  <p class="portfolio-eyebrow">Portfolio</p>
+  <h1>Des images pensées pour durer.</h1>
+  <p class="portfolio-intro">
+    Découvrez mes univers photographiques : portrait, grossesse, nouveau-né,
+    famille, couple et mariage.
+  </p>
+</section>
+
+<section class="portfolio-categories-grid">
+  {% for c in categories %}
+    <a class="portfolio-category-card" href="{% url 'portfolio_category' c.slug %}">
+      <div class="portfolio-category-image">
+        {% if c.display_image %}
+          <img src="{{ c.display_image }}" alt="{{ c.name }}">
+        {% else %}
+          <img src="{% static 'siteweb/images/category-default.jpg' %}" alt="{{ c.name }}">
+        {% endif %}
+      </div>
+      <div class="portfolio-category-overlay"></div>
+      <div class="portfolio-category-content">
+        <h2>{{ c.name }}</h2>
+        <p>{{ c.description|default:"Explorer cette galerie photographique." }}</p>
+        <span>Voir la galerie</span>
+      </div>
+    </a>
+  {% empty %}
+    <div class="card">Aucune catégorie disponible.</div>
+  {% endfor %}
+</section>
+{% endblock %}

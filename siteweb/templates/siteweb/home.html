@@ -1,0 +1,161 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}Accueil — MASKEMDE Régis Photographe{% endblock %}
+
+{% block content %}
+
+<section class="hero-premium">
+  <div class="hero-content">
+    <div class="eyebrow">Photographe • Portrait • Famille • Mariage</div>
+    <h1>Des images élégantes, intemporelles et profondément humaines.</h1>
+    <p>
+      Je crée des photographies lumineuses et sincères pour raconter vos moments
+      les plus précieux : portrait, grossesse, nouveau-né, famille, couple et mariage.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="{% url 'portfolio' %}">Découvrir le portfolio</a>
+      <a class="btn-outline" href="{% url 'contact' %}">Réserver une séance</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-image">
+      <img src="{% static 'siteweb/images/hero-home.jpg' %}" alt="Photographie premium">
+    </div>
+    <div class="hero-badge">
+      <strong>Studio premium</strong>
+      Une expérience photo raffinée et sur mesure
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <h2 class="section-title">Mes univers photographiques</h2>
+  <p class="section-subtitle">
+    Chaque séance est pensée avec sens, douceur et exigence, afin de produire des
+    images qui traversent le temps avec élégance.
+  </p>
+
+  <div class="cards-grid">
+    {% for c in categories %}
+      <a class="card-premium" href="{% url 'portfolio_category' c.slug %}">
+        <img src="{% static 'siteweb/images/category-default.jpg' %}" alt="{{ c.name }}">
+        <div class="card-premium-body">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.description|default:"Découvrez cette galerie photographique." }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if featured %}
+<section class="section">
+  <h2 class="section-title">Best of</h2>
+  <p class="section-subtitle">
+    Une sélection d’images fortes pour découvrir mon regard et mon esthétique.
+  </p>
+
+  <div class="bestof-grid">
+    {% for p in featured %}
+      <a href="{% url 'portfolio_category' p.category.slug %}">
+        <img src="{{ p.image.url }}" alt="{{ p.alt_text|default:p.category.name }}">
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-soft">
+  <h2 class="section-title">Une approche sensible et haut de gamme</h2>
+
+  <div class="story-grid">
+    <div>
+      <img src="{% static 'siteweb/images/about-home.jpg' %}" alt="Photographe au travail">
+    </div>
+
+    <div class="story-text">
+      <p>
+        Mon travail repose sur l’émotion, la lumière et la justesse. J’accorde
+        une attention particulière à la direction, aux détails, à l’atmosphère
+        et à la qualité du rendu final.
+      </p>
+      <p>
+        Mon objectif est de vous offrir une expérience fluide, chaleureuse et
+        professionnelle, ainsi que des images qui vous ressemblent vraiment.
+      </p>
+
+      <div class="story-points">
+        <div class="story-point">
+          <strong>Direction artistique</strong>
+          Des images pensées avec cohérence, élégance et intention.
+        </div>
+        <div class="story-point">
+          <strong>Retouche premium</strong>
+          Un rendu naturel, raffiné et professionnel.
+        </div>
+        <div class="story-point">
+          <strong>Expérience humaine</strong>
+          Une séance guidée avec douceur et confiance.
+        </div>
+        <div class="story-point">
+          <strong>Souvenirs durables</strong>
+          Des images fortes à transmettre et conserver.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta-premium">
+    <div>
+      <h2>Prêt à créer quelque chose d’exceptionnel ?</h2>
+      <p>
+        Parlons de votre projet photo et construisons une séance à votre image.
+      </p>
+    </div>
+    <a class="btn" href="{% url 'contact' %}">Me contacter</a>
+  </div>
+</section>
+<section class="section section-soft">
+  <h2 class="section-title">Ils m’ont fait confiance</h2>
+  <p class="section-subtitle">
+    Quelques mots sur l’expérience vécue pendant leur séance.
+  </p>
+
+  <div class="cards-grid">
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Une expérience magnifique</h3>
+        <p>
+          “Nous avons été mis à l’aise dès les premières minutes. Les images sont
+          superbes, naturelles et très élégantes.”
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Un rendu très professionnel</h3>
+        <p>
+          “Le résultat dépasse nos attentes. Il y a une vraie maîtrise de la
+          lumière, des détails et de l’émotion.”
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Des souvenirs précieux</h3>
+        <p>
+          “Nous garderons ces photos toute notre vie. La séance a été fluide,
+          douce et très bien guidée.”
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

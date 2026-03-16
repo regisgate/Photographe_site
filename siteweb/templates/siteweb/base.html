@@ -1,0 +1,93 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% block title %}MASKEMDE Régis — Photographe{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Photographe professionnel à Saint-Étienne. Portrait, grossesse, nouveau-né, famille, couple et mariage. Des images élégantes, sincères et intemporelles.{% endblock %}">
+  <meta name="keywords" content="photographe, Saint-Étienne, portrait, grossesse, bébé, famille, mariage, couple">
+  <meta name="author" content="MASKEMDE Régis">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}MASKEMDE Régis — Photographe{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Photographe professionnel à Saint-Étienne. Portrait, grossesse, nouveau-né, famille, couple et mariage.{% endblock %}">
+  <meta property="og:image" content="{% static 'siteweb/images/hero-home.jpg' %}">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="icon" type="image/png" href="{% static 'siteweb/images/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'siteweb/css/style.css' %}">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <strong class="brand">
+          <a href="/">MASKEMDE Régis</a>
+        </strong>
+
+        <input type="checkbox" id="navToggle" class="nav-toggle">
+        <label for="navToggle" class="burger">☰</label>
+
+        <div class="links">
+          <div class="dropdown">
+            <a class="dropbtn" href="{% url 'portfolio' %}">Portfolio ▾</a>
+            <div class="dropdown-menu">
+              {% for c in nav_categories %}
+                <a href="{% url 'portfolio_category' c.slug %}">{{ c.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+
+          <a href="{% url 'prestation' %}">Prestation</a>
+          <a href="{% url 'about' %}">À propos</a>
+          <a href="{% url 'contact' %}" class="nav-cta">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer-premium">
+    <div class="wrap footer-grid">
+      <div>
+        <h3 class="footer-brand">MASKEMDE Régis</h3>
+        <p class="footer-text">
+          Photographe portrait, famille, couple et mariage.
+          Des images élégantes, sincères et intemporelles.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
+          <li><a href="{% url 'prestation' %}">Prestation</a></li>
+          <li><a href="{% url 'about' %}">À propos</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p class="footer-text">
+          Saint-Étienne, France<br>
+          maskemde.regis@gmail.com<br>
+          +33 07 69 86 68 91
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <small>© {% now "Y" %} MASKEMDE Régis — Tous droits réservés.</small>
+    </div>
+  </footer>
+
+  <script src="{% static 'siteweb/js/lightbox.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}À propos — MASKEMDE Régis{% endblock %}
+
+{% block content %}
+<section class="section">
+  <p class="portfolio-eyebrow">À propos</p>
+  <h1 class="section-title">Un regard sensible, une exigence esthétique.</h1>
+  <p class="section-subtitle">
+    Je photographie avec l’envie de créer des images vraies, fortes et élégantes,
+    en accord avec votre histoire, votre personnalité et l’émotion du moment.
+  </p>
+</section>
+
+<section class="section section-soft">
+  <div class="story-grid">
+    <div>
+      <img src="{% static 'siteweb/images/about-home.jpg' %}" alt="Photographe">
+    </div>
+
+    <div class="story-text">
+      <h2 class="section-title">Qui suis-je ?</h2>
+      <p>
+        Je suis MASKEMDE Régis, photographe passionné par les instants sincères,
+        les regards vrais, la lumière et les détails qui donnent du sens à une image.
+      </p>
+      <p>
+        Mon travail consiste à créer des photographies intemporelles, lumineuses
+        et profondément humaines. J’accorde une attention particulière à la direction,
+        à l’atmosphère, à l’émotion et à la qualité du rendu final.
+      </p>
+      <p>
+        Chaque séance est pour moi une rencontre. Mon rôle est de vous mettre à
+        l’aise, de vous guider avec douceur et précision, et de révéler ce qui vous rend unique.
+      </p>
+
+      <div class="story-points">
+        <div class="story-point">
+          <strong>Authenticité</strong>
+          Un rendu naturel, sincère et élégant.
+        </div>
+        <div class="story-point">
+          <strong>Exigence</strong>
+          Une attention forte à la lumière, au cadrage et à la finition.
+        </div>
+        <div class="story-point">
+          <strong>Émotion</strong>
+          Des images qui racontent, touchent et traversent le temps.
+        </div>
+        <div class="story-point">
+          <strong>Accompagnement</strong>
+          Une expérience rassurante, fluide et sur mesure.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cards-grid">
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Ma signature</h3>
+        <p>
+          Des images sobres, lumineuses, élégantes et émotionnelles, pensées pour durer.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Mon approche</h3>
+        <p>
+          Créer un cadre de confiance pour obtenir des images naturelles et puissantes.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-premium">
+      <div class="card-premium-body">
+        <h3>Mon objectif</h3>
+        <p>
+          Vous offrir des souvenirs forts, sincères et raffinés, à la hauteur de votre histoire.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="cta-premium">
+    <div>
+      <h2>Créons ensemble des images qui vous ressemblent.</h2>
+      <p>
+        Que ce soit pour une séance intime, familiale, artistique ou un grand événement,
+        je serais heureux de vous accompagner.
+      </p>
+    </div>
+    <a class="btn" href="{% url 'contact' %}">Entrer en contact</a>
+  </div>
+</section>
+{% endblock %}

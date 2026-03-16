@@ -1,0 +1,90 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}Contact — MASKEMDE Régis{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'siteweb/css/contact.css' %}">
+<section class="contact-premium">
+
+  <div class="contact-top">
+    <div class="contact-left">
+      <h1>Nous contacter</h1>
+
+      {% if success %}
+        <div class="contact-success">
+          Votre message a été envoyé avec succès. Je vous répondrai bientôt.
+        </div>
+      {% endif %}
+
+      <div class="contact-info-block">
+        <div class="contact-icon">📍</div>
+        <div>
+          <p class="contact-info-title">Adresse</p>
+          <p class="contact-info-text">
+            Saint-Etienne, France<br>
+            Déplacements possibles selon les prestations
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-info-block">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="contact-info-title">Téléphone</p>
+          <p class="contact-info-text">
+            +33 07 69 86 68 91<br>
+            maskemderegis@gmail.com
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <form method="post" action="{% url 'contact' %}" class="contact-form-premium">
+        {% csrf_token %}
+
+        <div class="form-group">
+          {{ form.name }}
+        </div>
+
+        <div class="form-group">
+          {{ form.email }}
+        </div>
+
+        <div class="form-group">
+          {{ form.subject }}
+        </div>
+
+        <div class="form-group">
+          {{ form.message }}
+        </div>
+
+        <button class="contact-submit-btn" type="submit">Soumettre</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="contact-bottom">
+    <div class="contact-bottom-image left-image">
+      <img src="/media/contact/contact-left.jpg" alt="Photographe en silhouette">
+    </div>
+
+    <div class="contact-bottom-text">
+      <h2>
+        Nous sommes impatients de démarrer un projet avec vous !
+      </h2>
+      <p>
+        Que ce soit pour un portrait individuel, une séance grossesse, une
+        séance nouveau-né, un reportage mariage, une séance couple ou famille,
+        échangeons ensemble sur votre projet afin de créer des images fortes,
+        élégantes et authentiques.
+      </p>
+    </div>
+
+    <div class="contact-bottom-image right-image">
+      <img src="/media/contact/contact-right.jpg" alt="Objectif d'appareil photo">
+    </div>
+  </div>
+
+</section>
+{% endblock %}

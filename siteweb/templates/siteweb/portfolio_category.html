@@ -1,0 +1,40 @@
+{% extends "siteweb/base.html" %}
+{% load static %}
+{% block title %}{{ category.name }} — Portfolio{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'siteweb/css/portfolio.css' %}">
+
+<section class="portfolio-hero portfolio-hero-small">
+  <p class="portfolio-eyebrow">Galerie</p>
+  <h1>{{ category.name }}</h1>
+  {% if category.description %}
+    <p class="portfolio-intro">{{ category.description }}</p>
+  {% endif %}
+</section>
+
+<section class="masonry-gallery">
+  {% for p in photos %}
+    <a class="masonry-item lb-item" href="{{ p.image.url }}" data-title="{{ p.title|default:category.name }}">
+      <img src="{{ p.image.url }}" alt="{{ p.alt_text|default:category.name }}">
+      <div class="masonry-overlay">
+        <span>{{ p.title|default:category.name }}</span>
+      </div>
+    </a>
+  {% empty %}
+    <div class="card">Aucune photo dans cette catégorie.</div>
+  {% endfor %}
+</section>
+
+<div class="portfolio-back">
+  <a class="btn-outline" href="{% url 'portfolio' %}">← Retour au portfolio</a>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Fermer">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Précédent">‹</button>
+  <img class="lb-img" id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Suivant">›</button>
+  <div class="lb-title" id="lbTitle"></div>
+</div>
+{% endblock %}
